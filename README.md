@@ -18,13 +18,13 @@ Responsive Home Assistant dashboard card for an Eaton 3S 850 UPS.
 - Output voltage, load with progress bar (orange from 70 %, red from 90 %), battery runtime and active power
 - Tapping a reading opens the Home Assistant more-info dialog
 - Built for portrait and touch: iPhone, iPad and Raspberry Pi kiosk
-- Built-in product image, visual editor, follows your theme
+- Built-in product image and visual editor. Follows your theme
 
-The card is shown in German when Home Assistant is set to German, and in English otherwise.
+The card uses German when Home Assistant is set to German and English otherwise.
 
 ### Requirements
 
-- An integration such as NUT must already provide the UPS entities; the card does not connect to the UPS itself.
+- An integration such as NUT must already provide the UPS entities. The card does not connect to the UPS itself.
 - The default entity IDs are examples and must match your installation. The card does not monitor or switch the UPS itself.
 
 ### Status evaluation
@@ -48,9 +48,9 @@ The default Eaton 3S 850 image is embedded in `eaton-ups-card.js`. If a custom i
 
 ### Layout
 
-On narrow cards the four readings form a 2×2 grid; from about 700 px card width they sit in one row. Width is set in Home Assistant's **Layout** settings. There is no fixed height; it follows the content, and the card reports its minimum height (`min_rows`) to the layout editor.
+On narrow cards the four readings form a 2×2 grid. From about 700 px card width they sit in one row. Width is set in Home Assistant's **Layout** settings. There is no fixed height. The height follows the content, and the card reports its minimum height (`min_rows`) to the layout editor.
 
-Independent community project, not affiliated with, endorsed or published by Eaton or Home Assistant. **Eaton** and **Eaton 3S** are trademarks of their respective owners. The project logo is an independent community logo, not the official Eaton logo. License: [AGPL-3.0-only](https://github.com/BeGiBue/home-assistant-eaton-ups-card/blob/main/LICENSE).
+Independent community project. Eaton and Home Assistant are not affiliated with it and have neither endorsed nor published it. Eaton and Eaton 3S are trademarks of their respective owners. The project logo is an independent community logo, not the official Eaton logo. License: [AGPL-3.0-only](https://github.com/BeGiBue/home-assistant-eaton-ups-card/blob/main/LICENSE).
 
 ## Deutsch
 
@@ -66,13 +66,13 @@ Responsive Home-Assistant-Dashboard-Karte für eine Eaton 3S 850 USV.
 - Ausgangsspannung, Last mit Fortschrittsbalken (orange ab 70 %, rot ab 90 %), Akkulaufzeit und Wirkleistung
 - Tippen auf einen Messwert öffnet den Mehr-Informationen-Dialog
 - Optimiert für Hochformat und Touch: iPhone, iPad und Raspberry-Pi-Kiosk
-- Eingebettetes Produktbild, grafischer Editor, folgt dem Theme
+- Eingebettetes Produktbild und grafischer Editor. Folgt dem Theme
 
-Die Karte erscheint auf Deutsch, wenn Home Assistant auf Deutsch eingestellt ist, sonst auf Englisch.
+Ist Home Assistant auf Deutsch eingestellt, erscheint die Karte auf Deutsch. Sonst erscheint sie auf Englisch.
 
 ### Voraussetzungen
 
-- Eine Integration wie NUT muss die USV-Entitäten bereitstellen; die Karte verbindet sich nicht selbst mit der USV.
+- Eine Integration wie NUT muss die USV-Entitäten bereitstellen. Die Karte verbindet sich nicht selbst mit der USV.
 - Die Standard-Entity-IDs sind Beispiele und müssen zur eigenen Installation passen. Die Karte überwacht und schaltet die USV nicht selbst.
 
 ### Statusauswertung
@@ -96,6 +96,6 @@ Das Standardbild der Eaton 3S 850 ist in `eaton-ups-card.js` eingebettet. Kann e
 
 ### Layout
 
-Bei schmaler Karte stehen die vier Messwerte im 2×2-Raster, ab ca. 700 px Kartenbreite in einer Reihe. Die Breite wird über die **Layout**-Einstellungen festgelegt. Eine feste Höhe gibt es nicht; sie ergibt sich aus dem Inhalt, und die Karte meldet dem Layout-Editor ihre Mindesthöhe (`min_rows`).
+Bei schmaler Karte stehen die vier Messwerte im 2×2-Raster. Ab ca. 700 px Kartenbreite stehen sie in einer Reihe. Die Breite wird über die **Layout**-Einstellungen festgelegt. Eine feste Höhe gibt es nicht. Sie ergibt sich aus dem Inhalt, und die Karte meldet dem Layout-Editor ihre Mindesthöhe (`min_rows`).
 
-Unabhängiges Community-Projekt, ohne Verbindung zu Eaton oder Home Assistant und von beiden weder unterstützt noch herausgegeben. **Eaton** und **Eaton 3S** sind Marken ihrer jeweiligen Rechteinhaber. Das Projektlogo ist ein eigenständiges Community-Logo und nicht das offizielle Eaton-Logo. Lizenz: [AGPL-3.0-only](https://github.com/BeGiBue/home-assistant-eaton-ups-card/blob/main/LICENSE).
+Unabhängiges Community-Projekt ohne Verbindung zu Eaton oder Home Assistant. Beide haben es weder unterstützt noch herausgegeben. Eaton und Eaton 3S sind Marken ihrer jeweiligen Rechteinhaber. Das Projektlogo ist ein eigenständiges Community-Logo und nicht das offizielle Eaton-Logo. Lizenz: [AGPL-3.0-only](https://github.com/BeGiBue/home-assistant-eaton-ups-card/blob/main/LICENSE).

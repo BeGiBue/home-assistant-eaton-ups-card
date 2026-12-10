@@ -27,6 +27,16 @@ The card uses German when Home Assistant is set to German and English otherwise.
 - An integration such as NUT must already provide the UPS entities. The card does not connect to the UPS itself.
 - The default entity IDs are examples and must match your installation. The card does not monitor or switch the UPS itself.
 
+### Installation
+
+1. Open the card in the Marketplace and install it:
+
+   [![Open in the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=BeGiBue&repository=home-assistant-eaton-ups-card&category=plugin)
+
+   Without the button: go to Settings → Marketplace and search for "Eaton UPS Card". Before Home Assistant 2026.11 the same button opens HACS.
+2. Reload the browser. The Marketplace adds the dashboard resource itself. If you manage resources in YAML, add the line shown in the install dialog.
+3. Edit the dashboard, select "Add card" and choose "Eaton UPS Card".
+
 ### Status evaluation
 
 `status_entity` and `status_data_entity` are evaluated together:
@@ -74,6 +84,16 @@ Ist Home Assistant auf Deutsch eingestellt, erscheint die Karte auf Deutsch. Son
 
 - Eine Integration wie NUT muss die USV-Entitäten bereitstellen. Die Karte verbindet sich nicht selbst mit der USV.
 - Die Standard-Entity-IDs sind Beispiele und müssen zur eigenen Installation passen. Die Karte überwacht und schaltet die USV nicht selbst.
+
+### Installation
+
+1. Karte im Marketplace öffnen und installieren:
+
+   [![Im Marketplace öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=BeGiBue&repository=home-assistant-eaton-ups-card&category=plugin)
+
+   Ohne Button: Einstellungen → Marketplace, nach „Eaton UPS Card“ suchen. Vor Home Assistant 2026.11 führt derselbe Button zu HACS.
+2. Browser neu laden. Die Dashboard-Ressource trägt der Marketplace selbst ein. Wer Ressourcen in YAML pflegt, ergänzt die Zeile aus dem Installationsdialog.
+3. Dashboard bearbeiten, „Karte hinzufügen“ und „Eaton UPS Card“ wählen.
 
 ### Statusauswertung
 

@@ -2,7 +2,7 @@
 
 Alle relevanten Änderungen an diesem Projekt werden in dieser Datei dokumentiert.
 
-## 2.2.0 - 2027-01-01
+## 2.2.0 - 2026-12-31
 
 - Fixed: when the UPS reports that its battery needs replacing or raises an alarm, the card now shows this in orange. Previously it showed "All OK" in green. / Behoben: Meldet die USV, dass der Akku ersetzt werden muss, oder einen Alarm, zeigt die Karte das jetzt in Orange. Vorher stand dort grün „Alles in Ordnung“.
 - Changed: "Battery low" is now red instead of orange. It also stays visible when the UPS starts the shutdown at the end of a power failure, instead of switching to "Fault". / Geändert: „Akku niedrig“ erscheint jetzt rot statt orange. Es bleibt auch stehen, wenn die USV am Ende eines Stromausfalls das Herunterfahren einleitet, statt auf „Störung“ zu wechseln.

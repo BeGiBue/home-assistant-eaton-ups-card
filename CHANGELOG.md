@@ -5,13 +5,13 @@ Alle relevanten Änderungen an diesem Projekt werden in dieser Datei dokumentier
 ## 2.2.0 - 2027-01-01
 
 - Fixed: when the UPS reports that its battery needs replacing or raises an alarm, the card now shows this in orange. Previously it showed "All OK" in green. / Behoben: Meldet die USV, dass der Akku ersetzt werden muss, oder einen Alarm, zeigt die Karte das jetzt in Orange. Vorher stand dort grün „Alles in Ordnung“.
-- Changed: "Battery low" is now red instead of orange. / Geändert: „Akku niedrig“ erscheint jetzt rot statt orange.
+- Changed: "Battery low" is now red instead of orange. It also stays visible when the UPS starts the shutdown at the end of a power failure, instead of switching to "Fault". / Geändert: „Akku niedrig“ erscheint jetzt rot statt orange. Es bleibt auch stehen, wenn die USV am Ende eines Stromausfalls das Herunterfahren einleitet, statt auf „Störung“ zu wechseln.
 - Fixed: if the UPS cannot be reached, the card says "Not reachable" and no longer shows a green runtime icon. / Behoben: Ist die USV nicht erreichbar, steht dort „Nicht erreichbar“, und das Symbol der Akkulaufzeit bleibt nicht mehr grün.
 - Battery runtime appears in minutes or hours, whatever unit the sensor uses. / Die Akkulaufzeit erscheint in Minuten oder Stunden, egal welche Einheit der Sensor hat.
 - Changed: readings without an entity no longer appear as empty tiles, and new cards only start with entities that exist. If the default entity exists, the card still uses it. / Geändert: Werte ohne Entität erscheinen nicht mehr als leere Kacheln, und neue Karten starten nur mit vorhandenen Entitäten. Gibt es die voreingestellte Entität, nutzt die Karte sie weiterhin.
 - New: French, Italian, Portuguese, Spanish and Ukrainian. / Neu: Französisch, Italienisch, Portugiesisch, Spanisch und Ukrainisch.
 
-Existing cards keep their settings. / Bestehende Karten behalten ihre Einstellungen.
+Existing cards keep their settings. A tile that only shows "—" disappears when you clear its field in the editor. / Bestehende Karten behalten ihre Einstellungen. Eine Kachel, die nur „—“ zeigt, verschwindet, wenn du ihr Feld im Editor leerst.
 
 ## 2.1.3 - 2026-11-20
 

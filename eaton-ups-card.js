@@ -321,7 +321,7 @@ const UPS_I18N={
     "rb_d": "Батарею потрібно замінити",
     "alarm": "Тривога ДБЖ",
     "alarm_d": "Перевірте ДБЖ",
-    "unavailable": "Недоступний",
+    "unavailable": "Недоступно",
     "unavailable_d": "Немає з’єднання з ДБЖ",
     "setup": "Виберіть сутності свого ДБЖ у налаштуваннях картки."
   }
@@ -471,9 +471,11 @@ class EatonUpsCard extends HTMLElement{
     // Dringendes zuerst: Eine USV meldet mehrere Zustände zugleich, z. B. "OL CHRG RB"
     const v=states.join(" ").toUpperCase();
     const is=(key,tone)=>({label:T[key],detail:T[key+"_d"],tone});
-    if(/FAULT|FSD|FORCED SHUTDOWN/.test(v))return is("fault","error");
+    if(/FAULT/.test(v))return is("fault","error");
     if(/OVER/.test(v))return is("over","error");
     if(/\bLB\b|LOW/.test(v))return is("low","error");
+    // Erst nach "Akku niedrig": Am Ende eines Stromausfalls meldet NUT "FSD OB LB", das ist kein Defekt
+    if(/FSD|FORCED SHUTDOWN/.test(v))return is("fault","error");
     if(/BYPASS/.test(v))return is("bypass","warning");
     if(/\bOB\b|ON BATTERY/.test(v))return is("ob","warning");
     if(/\bOFF(LINE)?\b/.test(v))return is("off","neutral");

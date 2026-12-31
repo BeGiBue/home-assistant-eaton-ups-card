@@ -187,7 +187,7 @@ async () => {
   {
     const NUT = {OL: 'Online', OB: 'On Battery', LB: 'Low Battery', RB: 'Battery Needs Replacement', CHRG: 'Battery Charging', DISCHRG: 'Battery Discharging', BYPASS: 'Bypass Active', CAL: 'Runtime Calibration', OFF: 'Offline', OVER: 'Overloaded', FSD: 'Forced Shutdown', ALARM: 'Alarm', HE: 'ECO Mode', TEST: 'Battery Testing'};
     const want = {OL: 'ol success', 'OL CHRG': 'chrg success', 'OL TEST': 'ol success', 'OL HE': 'ol success', 'OL CAL DISCHRG': 'ol success', 'OL RB': 'rb warning', 'OL CHRG RB': 'rb warning', 'ALARM OL RB': 'rb warning', 'ALARM OL': 'alarm warning',
-      'OB DISCHRG': 'ob warning', 'OB DISCHRG RB': 'ob warning', 'OB LB': 'low error', 'FSD OB LB': 'fault error', 'OL OVER': 'over error', BYPASS: 'bypass warning', OFF: 'off neutral'};
+      'OB DISCHRG': 'ob warning', 'OB DISCHRG RB': 'ob warning', 'OB LB': 'low error', 'FSD OB LB': 'low error', FSD: 'fault error', 'OL OVER': 'over error', BYPASS: 'bypass warning', OFF: 'off neutral'};
     const T = UPS_I18N.de, {card, set} = fixture(), wrong = [];
     for (const [codes, expect] of Object.entries(want)) {
       const [key, tone] = expect.split(' '), display = codes.split(' ').map((c) => NUT[c]).join(', ');
@@ -221,6 +221,12 @@ async () => {
     }
     const missing = fixture({states: other, config: {load_entity: 'sensor.weg'}}).card;
     check('Zugeordnete, aber fehlende Entität bleibt als „—" sichtbar', qa(missing, '.tile').length === 1 && text(q(missing, '.val b')) === '—');
+    const late = fixture({states: {}}).card;
+    late.hass = {...late._hass, entities: {'sensor.ups_last': {}}};
+    check('Startphase: Vorgabe ist nur im Register bekannt, Kachel bleibt sichtbar', qa(late, '.tile').length === 1);
+    const bare = fixture({states: {}}).card;
+    await frames();
+    check('Ohne Kacheln: gemeldete Mindesthöhe deckt den Inhalt', bare.getGridOptions().min_rows < 6 && bare.getGridOptions().min_rows * 64 - 8 >= q(bare, 'ha-card').offsetHeight - 1);
     const Card = customElements.get('eaton-ups-card'), entities = (c) => Object.keys(c).filter((k) => k.endsWith('_entity')).length;
     check('Neue Karte: nur vorhandene Entitäten', entities(Card.getStubConfig()) === 0 && entities(Card.getStubConfig({states: other})) === 0 && entities(Card.getStubConfig({states: baseStates()})) === 6 && Card.getStubConfig().show_status_data === true);
     const I = UPS_I18N, keys = Object.keys(I.en).join();

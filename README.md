@@ -15,17 +15,18 @@ Responsive Home Assistant dashboard card for an Eaton 3S 850 UPS.
 ### Features
 
 - Automatic evaluation of typical NUT status values
-- Output voltage, load with progress bar (orange from 70 %, red from 90 %), battery runtime and active power
+- Output voltage, load with progress bar (orange from 70 %, red from 90 %), battery runtime and active power. Readings without an entity do not appear
+- Battery runtime in minutes or hours, whatever unit the sensor uses
 - Tapping a reading opens the Home Assistant more-info dialog
 - Built for portrait and touch: iPhone, iPad and Raspberry Pi kiosk
 - Built-in product image and visual editor. Follows your theme
 
-The card uses German when Home Assistant is set to German and English otherwise.
+The card follows the language of Home Assistant: English, French, German, Italian, Portuguese, Spanish and Ukrainian. All other languages show English.
 
 ### Requirements
 
 - An integration such as NUT must already provide the UPS entities. The card does not connect to the UPS itself.
-- The default entity IDs are examples and must match your installation. The card does not monitor or switch the UPS itself.
+- Select the entities of your UPS in the visual editor. NUT creates the sensors for battery runtime and real power disabled; enable them first. The card does not monitor or switch the UPS itself.
 
 ### Installation
 
@@ -44,13 +45,15 @@ The card uses German when Home Assistant is set to German and English otherwise.
 - `OL` / `ONLINE` → Online / All OK
 - `OL CHRG` / `CHARG` → On mains / Battery charging
 - `OB` / `ON BATTERY` → On battery
-- `LB` / `LOW` → Battery low
+- `LB` / `LOW` → Battery low (red)
+- `RB` / `REPLACE` → Replace battery
+- `ALARM` → UPS alarm
 - `BYPASS` → Bypass
 - `OVER` → Overload
 - `FAULT` / `FSD` → Fault
-- `OFF` → Off
+- `OFF` / `OFFLINE` → Off
 
-Unavailable values are shown as "—".
+If the UPS reports several states at once, the most urgent one is shown. If it cannot be reached, the card says so. Unavailable values are shown as "—".
 
 ### Image
 
@@ -73,17 +76,18 @@ Responsive Home-Assistant-Dashboard-Karte für eine Eaton 3S 850 USV.
 ### Funktionen
 
 - Automatische Auswertung typischer NUT-Statuswerte
-- Ausgangsspannung, Last mit Fortschrittsbalken (orange ab 70 %, rot ab 90 %), Akkulaufzeit und Wirkleistung
+- Ausgangsspannung, Last mit Fortschrittsbalken (orange ab 70 %, rot ab 90 %), Akkulaufzeit und Wirkleistung. Werte ohne Entität erscheinen nicht
+- Akkulaufzeit in Minuten oder Stunden, egal welche Einheit der Sensor hat
 - Tippen auf einen Messwert öffnet den Mehr-Informationen-Dialog
 - Optimiert für Hochformat und Touch: iPhone, iPad und Raspberry-Pi-Kiosk
 - Eingebettetes Produktbild und grafischer Editor. Folgt dem Theme
 
-Ist Home Assistant auf Deutsch eingestellt, erscheint die Karte auf Deutsch. Sonst erscheint sie auf Englisch.
+Die Karte folgt der Sprache von Home Assistant: Deutsch, Englisch, Französisch, Italienisch, Portugiesisch, Spanisch und Ukrainisch. Bei allen anderen Sprachen erscheint sie auf Englisch.
 
 ### Voraussetzungen
 
 - Eine Integration wie NUT muss die USV-Entitäten bereitstellen. Die Karte verbindet sich nicht selbst mit der USV.
-- Die Standard-Entity-IDs sind Beispiele und müssen zur eigenen Installation passen. Die Karte überwacht und schaltet die USV nicht selbst.
+- Wähle die Entitäten deiner USV im grafischen Editor aus. NUT legt die Sensoren für Akkulaufzeit und Wirkleistung deaktiviert an, aktiviere sie vorher. Die Karte überwacht und schaltet die USV nicht selbst.
 
 ### Installation
 
@@ -102,13 +106,15 @@ Ist Home Assistant auf Deutsch eingestellt, erscheint die Karte auf Deutsch. Son
 - `OL` / `ONLINE` → Online / Alles in Ordnung
 - `OL CHRG` / `CHARG` → Netzbetrieb / Akku wird geladen
 - `OB` / `ON BATTERY` → Batteriebetrieb
-- `LB` / `LOW` → Akku niedrig
+- `LB` / `LOW` → Akku niedrig (rot)
+- `RB` / `REPLACE` → Akku tauschen
+- `ALARM` → Alarm der USV
 - `BYPASS` → Bypass
 - `OVER` → Überlast
 - `FAULT` / `FSD` → Störung
-- `OFF` → Ausgeschaltet
+- `OFF` / `OFFLINE` → Ausgeschaltet
 
-Nicht verfügbare Werte werden als „—“ angezeigt.
+Meldet die USV mehrere Zustände zugleich, erscheint der dringendste. Ist sie nicht erreichbar, sagt die Karte das. Nicht verfügbare Werte werden als „—“ angezeigt.
 
 ### Bild
 

@@ -183,6 +183,62 @@ async () => {
     check('Englisch, wenn Home Assistant nicht deutsch ist', text(q(e, '.pill b')) !== text(q(d, '.pill b')) || text(q(e, '.lbl')) !== text(q(d, '.lbl')));
   }
 
+  // ---- Statuswerte der Integration NUT ----
+  {
+    const NUT = {OL: 'Online', OB: 'On Battery', LB: 'Low Battery', RB: 'Battery Needs Replacement', CHRG: 'Battery Charging', DISCHRG: 'Battery Discharging', BYPASS: 'Bypass Active', CAL: 'Runtime Calibration', OFF: 'Offline', OVER: 'Overloaded', FSD: 'Forced Shutdown', ALARM: 'Alarm', HE: 'ECO Mode', TEST: 'Battery Testing'};
+    const want = {OL: 'ol success', 'OL CHRG': 'chrg success', 'OL TEST': 'ol success', 'OL HE': 'ol success', 'OL CAL DISCHRG': 'ol success', 'OL RB': 'rb warning', 'OL CHRG RB': 'rb warning', 'ALARM OL RB': 'rb warning', 'ALARM OL': 'alarm warning',
+      'OB DISCHRG': 'ob warning', 'OB DISCHRG RB': 'ob warning', 'OB LB': 'low error', 'FSD OB LB': 'fault error', 'OL OVER': 'over error', BYPASS: 'bypass warning', OFF: 'off neutral'};
+    const T = UPS_I18N.de, {card, set} = fixture(), wrong = [];
+    for (const [codes, expect] of Object.entries(want)) {
+      const [key, tone] = expect.split(' '), display = codes.split(' ').map((c) => NUT[c]).join(', ');
+      // beide Sensoren, nur Klartext, nur Rohdaten
+      for (const [a, b] of [[display, codes], [display, 'unavailable'], ['unknown', codes]]) {
+        set({...baseStates(), 'sensor.ups_status': st(a), 'sensor.ups_statusdaten': st(b)});
+        if (text(q(card, '.pill b')) !== T[key] || !q(card, 'ha-card').classList.contains('tone-' + tone)) wrong.push(`${a} | ${b}`);
+      }
+    }
+    check('Status richtig bewertet, auch „Akku tauschen" und Alarm' + (wrong.length ? ': ' + wrong.join(' / ') : ''), wrong.length === 0);
+    const gone = Object.fromEntries(Object.keys(baseStates()).map((k) => [k, st('unavailable')]));
+    set(gone);
+    check('USV nicht erreichbar: verständlicher Text, kein Grün', text(q(card, '.pill b')) === T.unavailable && !card.shadowRoot.querySelector('.tone-success') && qa(card, '.tile').length === 4);
+  }
+
+  // ---- Akkulaufzeit in jeder Einheit ----
+  {
+    const {card, set} = fixture(), show = (state, unit) => { set({...baseStates(), 'sensor.ups_akkulaufzeit': st(state, unit)}); return text(tile(card, 'sensor.ups_akkulaufzeit').querySelector('.val')); };
+    const got = [['2520', 's'], ['42', 'min'], ['0.7', 'h'], ['3900', 's'], ['65', 'min'], ['45', 's'], ['0', 's'], ['unavailable', 's'], ['12', 'x']].map(([v, u]) => show(v, u).replace(' ', '')).join();
+    check('Akkulaufzeit als Minuten oder Stunden (' + got + ')', got === '42min,42min,42min,1:05h,1:05h,45s,0s,—,12x');
+  }
+
+  // ---- Zuordnung, Editor, Sprachen ----
+  {
+    const other = {'sensor.x_load': st('12', '%'), 'sensor.x_volt': st('231', 'V'), 'sensor.x_run': st('600', 's')};
+    for (const width of [350, 800]) {
+      const c = fixture({width, states: other, config: {load_entity: 'sensor.x_load', voltage_entity: 'sensor.x_volt', runtime_entity: 'sensor.x_run'}}).card;
+      await frames();
+      const box = qa(c, '.tile').map((t) => t.getBoundingClientRect()), full = q(c, '.tiles').getBoundingClientRect();
+      check(`${width} px: Nicht zugeordnete Werte entfallen, drei Kacheln ohne Lücke`, box.length === 3 && Math.abs(box[2].right - full.right) < 1);
+    }
+    const missing = fixture({states: other, config: {load_entity: 'sensor.weg'}}).card;
+    check('Zugeordnete, aber fehlende Entität bleibt als „—" sichtbar', qa(missing, '.tile').length === 1 && text(q(missing, '.val b')) === '—');
+    const Card = customElements.get('eaton-ups-card'), entities = (c) => Object.keys(c).filter((k) => k.endsWith('_entity')).length;
+    check('Neue Karte: nur vorhandene Entitäten', entities(Card.getStubConfig()) === 0 && entities(Card.getStubConfig({states: other})) === 0 && entities(Card.getStubConfig({states: baseStates()})) === 6 && Card.getStubConfig().show_status_data === true);
+    const I = UPS_I18N, keys = Object.keys(I.en).join();
+    check('Alle Sprachen haben dieselben Texte, keiner ist leer', Object.keys(I).sort().join() === 'de,en,es,fr,it,pt,uk' && Object.values(I).every((t) => Object.keys(t).join() === keys && Object.values(t).every((v) => v.trim())));
+    const label = (language) => text(q(fixture({language}).card, '.info p'));
+    check('Regionale Varianten nutzen die Grundsprache, andere Englisch', label('pt-BR') === I.pt.chrg_d && label('es-419') === I.es.chrg_d && label('nl') === I.en.chrg_d);
+    for (const language of Object.keys(I)) for (const width of [300, 350, 800]) {
+      const f = fixture({language, width}), bad = [];
+      for (const codes of ['OL CHRG RB', 'OB LB', 'ALARM OL', 'unavailable']) {
+        f.set({...baseStates(), 'sensor.ups_status': st('unavailable'), 'sensor.ups_statusdaten': st(codes)});
+        await frames();
+        const r = q(f.card, 'ha-card').getBoundingClientRect();
+        bad.push(...qa(f.card, '.lbl, .pill, .pill b, .info p').filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth || e.scrollHeight > e.clientHeight + 2 && e.clientHeight || e.getBoundingClientRect().right > r.right).map((e) => text(e)));
+      }
+      check(`${language}, ${width} px: Texte passen` + (bad.length ? ': ' + [...new Set(bad)].join(' | ') : ''), bad.length === 0);
+    }
+  }
+
   // ---- Layout: Schriftstufen, Klassen, kein Überlauf, Höhe ----
   for (const [width, fs, wide, slim] of [[300, '14px', false, true], [350, '14px', false, false], [480, '15px', false, false], [800, '19px', true, false], [1100, '22px', true, false]]) {
     for (const mode of ['background', 'inline']) {
@@ -260,7 +316,7 @@ async () => {
     early.setConfig({});
     check('Werte vor der Einstellung gesetzt: Aufbau ohne Fehler', qa(early, '.tile').length === 4);
     const empty = fixture({states: {}}).card;
-    check('Ohne jede Entität: Aufbau ohne Fehler, Werte „—"', qa(empty, '.val b').every((b) => text(b) === '—'));
+    check('Ohne jede Entität: Hinweis statt leerer Kacheln', qa(empty, '.tile').length === 0 && /Einstellungen der Karte/.test(text(q(empty, '.info p'))));
   }
   await frames();
   check('Keine Fehlermeldungen des Browsers, auch kein „ResizeObserver loop" (' + window.__errors.length + ')', window.__errors.length === 0);
